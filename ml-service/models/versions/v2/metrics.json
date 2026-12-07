@@ -1,0 +1,338 @@
+{
+  "available": true,
+  "model": "tfidf-logistic-regression",
+  "dataset": "real-labelled-feedback",
+  "datasetType": "REAL",
+  "realDataUsed": true,
+  "sufficientData": true,
+  "dataSource": "mysql.feedback",
+  "labelSource": "LLM teacher analyses (GEMINI/VERTEX_AI) persisted in feedback.sentiment / feedback.category; local-model predictions are excluded. Evaluation labels are LLM-generated, not human-adjudicated.",
+  "exampleCount": 900,
+  "trainSize": 738,
+  "testSize": 162,
+  "labelCounts": {
+    "sentiment": {
+      "NEGATIVE": 561,
+      "NEUTRAL": 166,
+      "POSITIVE": 173
+    },
+    "category": {
+      "AUTHENTICATION": 28,
+      "BUG_REPORT": 258,
+      "CUSTOMER_SUPPORT": 7,
+      "FEATURE_REQUEST": 212,
+      "OTHER": 67,
+      "PAYMENT": 4,
+      "PERFORMANCE": 38,
+      "PRICING": 84,
+      "SECURITY": 11,
+      "UI_UX": 191
+    }
+  },
+  "trainedAt": "2026-12-06T13:13:03.654515+00:00",
+  "evaluationDataset": {
+    "kind": "TEACHER_HOLDOUT",
+    "humanAdjudicated": false,
+    "fingerprint": "b36151a13458d77c",
+    "size": 162,
+    "holdoutPercent": 20,
+    "promotionBlocked": false,
+    "blockReason": null,
+    "description": "Frozen holdout of Gemini teacher-labelled reviews. Labels are LLM-generated, not human-adjudicated."
+  },
+  "datasetFingerprint": "253b7e840aea84fd",
+  "trainingDatasetFingerprint": "46f46c581d5a380f",
+  "vectorizerVersion": "tfidf-word12-sublinear-v1",
+  "sentimentClassifierVersion": "logreg-balanced-v1",
+  "categoryClassifierVersion": "logreg-balanced-v1",
+  "warnings": [],
+  "notes": [
+    "Metrics are computed on a frozen evaluation set; the training split excludes every evaluation record.",
+    "Evaluation set: Gemini teacher-label holdout (not human-adjudicated).",
+    "Only LLM teacher labels (GEMINI/VERTEX_AI) are used for training; local-model predictions are excluded.",
+    "Sentiment macro-F1 is the primary promotion metric; category macro-F1 is a guardrail.",
+    "The sentiment model predicts POSITIVE, NEUTRAL or NEGATIVE from TF-IDF word 1-2 gram features.",
+    "A second TF-IDF + Logistic Regression model predicts the feedback category for display only."
+  ],
+  "accuracy": 0.679,
+  "macroPrecision": 0.5969,
+  "macroRecall": 0.5306,
+  "macroF1": 0.5427,
+  "labels": [
+    "NEGATIVE",
+    "NEUTRAL",
+    "POSITIVE"
+  ],
+  "perClass": [
+    {
+      "label": "NEGATIVE",
+      "precision": 0.7073,
+      "recall": 0.9062,
+      "f1": 0.7945,
+      "support": 96
+    },
+    {
+      "label": "NEUTRAL",
+      "precision": 0.3333,
+      "recall": 0.1562,
+      "f1": 0.2128,
+      "support": 32
+    },
+    {
+      "label": "POSITIVE",
+      "precision": 0.75,
+      "recall": 0.5294,
+      "f1": 0.6207,
+      "support": 34
+    }
+  ],
+  "confusionMatrix": [
+    [
+      87,
+      6,
+      3
+    ],
+    [
+      24,
+      5,
+      3
+    ],
+    [
+      12,
+      4,
+      18
+    ]
+  ],
+  "categoryModel": {
+    "accuracy": 0.5432,
+    "macroPrecision": 0.3902,
+    "macroRecall": 0.4529,
+    "macroF1": 0.3872,
+    "labels": [
+      "AUTHENTICATION",
+      "BUG_REPORT",
+      "CUSTOMER_SUPPORT",
+      "FEATURE_REQUEST",
+      "OTHER",
+      "PAYMENT",
+      "PERFORMANCE",
+      "PRICING",
+      "SECURITY",
+      "UI_UX"
+    ],
+    "perClass": [
+      {
+        "label": "AUTHENTICATION",
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 2
+      },
+      {
+        "label": "BUG_REPORT",
+        "precision": 0.625,
+        "recall": 0.6383,
+        "f1": 0.6316,
+        "support": 47
+      },
+      {
+        "label": "CUSTOMER_SUPPORT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      {
+        "label": "FEATURE_REQUEST",
+        "precision": 0.551,
+        "recall": 0.6585,
+        "f1": 0.6,
+        "support": 41
+      },
+      {
+        "label": "OTHER",
+        "precision": 0.2857,
+        "recall": 0.4444,
+        "f1": 0.3478,
+        "support": 9
+      },
+      {
+        "label": "PAYMENT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      {
+        "label": "PERFORMANCE",
+        "precision": 0.5,
+        "recall": 0.1,
+        "f1": 0.1667,
+        "support": 10
+      },
+      {
+        "label": "PRICING",
+        "precision": 0.45,
+        "recall": 0.8182,
+        "f1": 0.5806,
+        "support": 11
+      },
+      {
+        "label": "SECURITY",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      {
+        "label": "UI_UX",
+        "precision": 0.6,
+        "recall": 0.4167,
+        "f1": 0.4918,
+        "support": 36
+      }
+    ],
+    "confusionMatrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        30,
+        0,
+        9,
+        2,
+        0,
+        0,
+        1,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        27,
+        3,
+        0,
+        0,
+        3,
+        0,
+        4
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        8,
+        3,
+        0,
+        0,
+        5,
+        0,
+        15
+      ]
+    ],
+    "support": 162
+  },
+  "version": "v2",
+  "trainingDurationMs": 2959,
+  "newLabelsSincePrevious": 0,
+  "promotion": {
+    "promoted": true,
+    "reason": "Manual retrain forced promotion. The challenger passed artifact and prediction smoke tests.",
+    "previousVersion": "v1",
+    "candidateSentimentMacroF1": 0.5427,
+    "candidateCategoryMacroF1": 0.3872,
+    "activeSentimentMacroF1": null,
+    "activeCategoryMacroF1": null,
+    "sentimentMacroF1Delta": null,
+    "categoryMacroF1Delta": null,
+    "minimumQualityPassed": null,
+    "evaluationDatasetKind": "TEACHER_HOLDOUT",
+    "humanAdjudicated": false,
+    "decision": "PROMOTED",
+    "trigger": "manual"
+  }
+}

@@ -1,0 +1,21 @@
+text,author,email,rating,date,external_id
+"The new dashboard loads much faster than before, thank you!","Priya Raman","priya@example.com",5,2026-01-04T09:12:00Z,SYN-0001
+"Checkout fails every time I use my corporate card. This is blocking my whole team.","Daniel Okafor","daniel@example.com",1,2026-01-04T10:05:00Z,SYN-0002
+"I would love a dark mode option for the mobile app.","Sara Lindqvist","sara@example.com",4,2026-01-04T11:30:00Z,SYN-0003
+"Password reset email never arrives. I had to create a second account.","Marco Bianchi","marco@example.com",2,2026-01-05T08:47:00Z,SYN-0004
+"The pricing page is confusing. I cannot tell which plan includes the API.","Aisha Khan","aisha@example.com",3,2026-01-05T13:22:00Z,SYN-0005
+"Exporting reports to Excel worked perfectly, exactly what we needed.","Tom Fischer","tom@example.com",5,2026-01-05T15:10:00Z,SYN-0006
+"Search results are irrelevant when I filter by two tags at once.","Elena Petrova","elena@example.com",2,2026-01-06T09:00:00Z,SYN-0007
+"Please add two-factor authentication for admin accounts.","Rahul Verma","rahul@example.com",4,2026-01-06T10:41:00Z,SYN-0008
+"The app crashes on Android 14 when I open notifications.","Grace Mensah","grace@example.com",1,2026-01-06T12:15:00Z,SYN-0009
+"Customer support replied within minutes and solved my issue. Great service.","Liam O'Connor","liam@example.com",5,2026-01-06T16:33:00Z,SYN-0010
+"Bulk import silently skipped half of my rows with no explanation.","Yuki Tanaka","yuki@example.com",2,2026-01-07T07:55:00Z,SYN-0011
+"Love the new trend chart, it makes weekly reporting so much easier.","Anna Schmidt","anna@example.com",5,2026-01-07T11:20:00Z,SYN-0012
+"I was charged twice for the annual subscription. Please refund the duplicate.","Carlos Mendes","carlos@example.com",1,2026-01-07T14:05:00Z,SYN-0013
+"Add a way to assign issues to a specific team member.","Hana Kim","hana@example.com",4,2026-01-07T17:40:00Z,SYN-0014
+"The onboarding wizard is helpful but the tooltips overlap on small screens.","Noah Williams","noah@example.com",3,2026-01-08T09:15:00Z,SYN-0015
+"API rate limits are too low for our integration. We hit them constantly.","Fatima Al-Sayed","fatima@example.com",2,2026-01-08T10:50:00Z,SYN-0016
+"Feature request: let us schedule recurring CSV imports.","Jonas Weiss","jonas@example.com",4,2026-01-08T13:05:00Z,SYN-0017
+"SSO login fails intermittently and logs me out.","Mei Chen","mei@example.com",2,2026-01-08T15:45:00Z,SYN-0018
+"The issue tracker is clear and the priority labels are genuinely useful.","Olivia Brown","olivia@example.com",5,2026-01-09T08:30:00Z,SYN-0019
+"Please allow deleting a product workspace. Right now there is no way to clean up.","Ahmed Hassan","ahmed@example.com",3,2026-01-09T11:10:00Z,SYN-0020

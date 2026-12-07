@@ -1,0 +1,22 @@
+# Local development profile: embedded H2 database (MySQL compatibility mode).
+# The application starts without MySQL, Docker, or any cloud credentials.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/feedbackiq;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  ai:
+    provider: ${AI_PROVIDER:auto}
+  demo:
+    seed: ${DEMO_SEED:true}

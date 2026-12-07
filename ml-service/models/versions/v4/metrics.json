@@ -1,0 +1,1154 @@
+{
+  "available": true,
+  "model": "tfidf-logistic-regression",
+  "dataset": "external-sentiment-dataset",
+  "datasetType": "REAL",
+  "realDataUsed": true,
+  "sufficientData": true,
+  "dataSource": "external:jbeno/sentiment_merged",
+  "labelSource": "External public sentiment annotations (human labels from the source datasets); FeedbackIQ teacher labels are used only in combined mode and for the domain guardrail.",
+  "trainingMode": "combined",
+  "exampleCount": 113822,
+  "trainSize": 102627,
+  "testSize": 6522,
+  "labelCounts": {
+    "sentiment": {
+      "NEGATIVE": 22351,
+      "NEUTRAL": 49163,
+      "POSITIVE": 31113
+    },
+    "category": {}
+  },
+  "trainedAt": "2026-12-06T16:05:24.458601+00:00",
+  "evaluationDataset": {
+    "kind": "EXTERNAL_TEST",
+    "humanAdjudicated": false,
+    "fingerprint": "537303f04a00ead5",
+    "size": 6522,
+    "holdoutPercent": null,
+    "promotionBlocked": false,
+    "blockReason": null,
+    "description": "Independent external sentiment test set. Labels come from the external dataset's human annotations; they are not FeedbackIQ human-adjudicated labels."
+  },
+  "datasetFingerprint": "6d38d84c11a1f2bb",
+  "trainingDatasetFingerprint": "a93632eff53299ea",
+  "vectorizerVersion": "char_wb_3_5-external-v1",
+  "sentimentClassifierVersion": "balanced_c1-external-v1",
+  "categoryClassifierVersion": "carried-over-champion-v1",
+  "warnings": [],
+  "notes": [
+    "The sentiment challenger was trained on an external public dataset; FeedbackIQ teacher labels are not mixed in unless training mode is 'combined'.",
+    "The external test split was never used for tuning or fitting; champion and challenger are scored on exactly the same records.",
+    "External annotations are human labels from the source datasets, but they are not FeedbackIQ human-adjudicated labels.",
+    "The category model was carried over unchanged; external data has no FeedbackIQ categories.",
+    "Promotion requires external sentiment macro-F1 to improve and the FeedbackIQ teacher-holdout sentiment macro-F1 not to drop beyond the configured guardrail.",
+    "Combined mode merges external train rows with FeedbackIQ teacher training rows after de-duplication. The teacher holdout used for the guardrail is excluded from training."
+  ],
+  "accuracy": 0.6647,
+  "macroPrecision": 0.663,
+  "macroRecall": 0.6636,
+  "macroF1": 0.663,
+  "labels": [
+    "NEGATIVE",
+    "NEUTRAL",
+    "POSITIVE"
+  ],
+  "perClass": [
+    {
+      "label": "NEGATIVE",
+      "precision": 0.656,
+      "recall": 0.6694,
+      "f1": 0.6626,
+      "support": 2350
+    },
+    {
+      "label": "NEUTRAL",
+      "precision": 0.6264,
+      "recall": 0.6501,
+      "f1": 0.638,
+      "support": 1826
+    },
+    {
+      "label": "POSITIVE",
+      "precision": 0.7066,
+      "recall": 0.6714,
+      "f1": 0.6885,
+      "support": 2346
+    }
+  ],
+  "confusionMatrix": [
+    [
+      1573,
+      396,
+      381
+    ],
+    [
+      366,
+      1187,
+      273
+    ],
+    [
+      459,
+      312,
+      1575
+    ]
+  ],
+  "support": 6522,
+  "externalEvaluation": {
+    "accuracy": 0.6647,
+    "macroPrecision": 0.663,
+    "macroRecall": 0.6636,
+    "macroF1": 0.663,
+    "labels": [
+      "NEGATIVE",
+      "NEUTRAL",
+      "POSITIVE"
+    ],
+    "perClass": [
+      {
+        "label": "NEGATIVE",
+        "precision": 0.656,
+        "recall": 0.6694,
+        "f1": 0.6626,
+        "support": 2350
+      },
+      {
+        "label": "NEUTRAL",
+        "precision": 0.6264,
+        "recall": 0.6501,
+        "f1": 0.638,
+        "support": 1826
+      },
+      {
+        "label": "POSITIVE",
+        "precision": 0.7066,
+        "recall": 0.6714,
+        "f1": 0.6885,
+        "support": 2346
+      }
+    ],
+    "confusionMatrix": [
+      [
+        1573,
+        396,
+        381
+      ],
+      [
+        366,
+        1187,
+        273
+      ],
+      [
+        459,
+        312,
+        1575
+      ]
+    ],
+    "support": 6522,
+    "kind": "EXTERNAL_TEST",
+    "datasetId": "jbeno/sentiment_merged",
+    "revision": "c99331285986955c4ed0729f3bc80e5b0d00cb06",
+    "license": "MIT",
+    "champion": {
+      "accuracy": 0.3956,
+      "macroPrecision": 0.4116,
+      "macroRecall": 0.3713,
+      "macroF1": 0.3069,
+      "labels": [
+        "NEGATIVE",
+        "NEUTRAL",
+        "POSITIVE"
+      ],
+      "perClass": [
+        {
+          "label": "NEGATIVE",
+          "precision": 0.3796,
+          "recall": 0.8562,
+          "f1": 0.5259,
+          "support": 2350
+        },
+        {
+          "label": "NEUTRAL",
+          "precision": 0.2919,
+          "recall": 0.0706,
+          "f1": 0.1138,
+          "support": 1826
+        },
+        {
+          "label": "POSITIVE",
+          "precision": 0.5635,
+          "recall": 0.1871,
+          "f1": 0.281,
+          "support": 2346
+        }
+      ],
+      "confusionMatrix": [
+        [
+          2012,
+          142,
+          196
+        ],
+        [
+          1553,
+          129,
+          144
+        ],
+        [
+          1736,
+          171,
+          439
+        ]
+      ],
+      "support": 6522
+    }
+  },
+  "domainEvaluation": {
+    "kind": "TEACHER_HOLDOUT",
+    "available": true,
+    "humanAdjudicated": false,
+    "size": 162,
+    "fingerprint": "b36151a13458d77c",
+    "champion": {
+      "accuracy": 0.679,
+      "macroPrecision": 0.5969,
+      "macroRecall": 0.5306,
+      "macroF1": 0.5427,
+      "labels": [
+        "NEGATIVE",
+        "NEUTRAL",
+        "POSITIVE"
+      ],
+      "perClass": [
+        {
+          "label": "NEGATIVE",
+          "precision": 0.7073,
+          "recall": 0.9062,
+          "f1": 0.7945,
+          "support": 96
+        },
+        {
+          "label": "NEUTRAL",
+          "precision": 0.3333,
+          "recall": 0.1562,
+          "f1": 0.2128,
+          "support": 32
+        },
+        {
+          "label": "POSITIVE",
+          "precision": 0.75,
+          "recall": 0.5294,
+          "f1": 0.6207,
+          "support": 34
+        }
+      ],
+      "confusionMatrix": [
+        [
+          87,
+          6,
+          3
+        ],
+        [
+          24,
+          5,
+          3
+        ],
+        [
+          12,
+          4,
+          18
+        ]
+      ],
+      "support": 162
+    },
+    "challenger": {
+      "accuracy": 0.6852,
+      "macroPrecision": 0.6257,
+      "macroRecall": 0.5549,
+      "macroF1": 0.5724,
+      "labels": [
+        "NEGATIVE",
+        "NEUTRAL",
+        "POSITIVE"
+      ],
+      "perClass": [
+        {
+          "label": "NEGATIVE",
+          "precision": 0.7143,
+          "recall": 0.8854,
+          "f1": 0.7907,
+          "support": 96
+        },
+        {
+          "label": "NEUTRAL",
+          "precision": 0.4706,
+          "recall": 0.25,
+          "f1": 0.3265,
+          "support": 32
+        },
+        {
+          "label": "POSITIVE",
+          "precision": 0.6923,
+          "recall": 0.5294,
+          "f1": 0.6,
+          "support": 34
+        }
+      ],
+      "confusionMatrix": [
+        [
+          85,
+          6,
+          5
+        ],
+        [
+          21,
+          8,
+          3
+        ],
+        [
+          13,
+          3,
+          18
+        ]
+      ],
+      "support": 162
+    },
+    "sentimentMacroF1Delta": 0.0297,
+    "referenceVersion": "v2",
+    "referenceSource": "prior_holdout_aligned_version",
+    "referenceHoldoutAligned": true,
+    "activeVersion": "v1",
+    "note": "The active champion v1 predates the frozen holdout, so its domain score is inflated by legacy leakage. The guardrail uses the clean holdout-aligned reference v2 instead."
+  },
+  "externalDataset": {
+    "id": "jbeno/sentiment_merged",
+    "revision": "c99331285986955c4ed0729f3bc80e5b0d00cb06",
+    "license": "MIT",
+    "sourceDatasets": [
+      "SST-3 (Stanford Sentiment Treebank, Apache-2.0)",
+      "DynaSent Round 1 (CC BY 4.0)",
+      "DynaSent Round 2 (CC BY 4.0)"
+    ],
+    "attribution": "\"Sentiment Merged (SST-3, DynaSent R1, R2)\" by Jim Beno, available at https://huggingface.co/datasets/jbeno/sentiment_merged. The merged dataset is released under the MIT licence. Its sources are the Stanford Sentiment Treebank (Apache-2.0) and DynaSent Rounds 1 and 2 (CC BY 4.0).",
+    "citation": "@article{beno-2024-electragpt, title={ELECTRA and GPT-4o: Cost-Effective Partners for Sentiment Analysis}, author={James P. Beno}, journal={arXiv preprint arXiv:2501.00062}, year={2024}, eprint={2501.00062}}",
+    "counts": {
+      "train": 101890,
+      "validation": 5410,
+      "test": 6522,
+      "total": 113822
+    },
+    "manifestPath": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\manifest.json",
+    "manifest": {
+      "schemaVersion": 1,
+      "dataset": {
+        "id": "jbeno/sentiment_merged",
+        "revision": "c99331285986955c4ed0729f3bc80e5b0d00cb06",
+        "license": "MIT",
+        "licenseScope": "The merged dataset card declares MIT. Its upstream sources are SST-3 (Apache-2.0) and DynaSent R1/R2 (CC BY 4.0); retain their attribution when redistributing.",
+        "sourceDatasets": [
+          "SST-3 (Stanford Sentiment Treebank, Apache-2.0)",
+          "DynaSent Round 1 (CC BY 4.0)",
+          "DynaSent Round 2 (CC BY 4.0)"
+        ],
+        "attribution": "\"Sentiment Merged (SST-3, DynaSent R1, R2)\" by Jim Beno, available at https://huggingface.co/datasets/jbeno/sentiment_merged. The merged dataset is released under the MIT licence. Its sources are the Stanford Sentiment Treebank (Apache-2.0) and DynaSent Rounds 1 and 2 (CC BY 4.0).",
+        "citation": "@article{beno-2024-electragpt, title={ELECTRA and GPT-4o: Cost-Effective Partners for Sentiment Analysis}, author={James P. Beno}, journal={arXiv preprint arXiv:2501.00062}, year={2024}, eprint={2501.00062}}",
+        "task": "3-way sentiment classification (negative / neutral / positive)",
+        "labelMapping": {
+          "negative": "NEGATIVE",
+          "neutral": "NEUTRAL",
+          "positive": "POSITIVE",
+          "0": "NEGATIVE",
+          "1": "NEUTRAL",
+          "2": "POSITIVE"
+        },
+        "categoriesUsed": false
+      },
+      "retrievedAt": "2026-12-06T15:53:58.151667+00:00",
+      "expectedCounts": {
+        "train": 102097,
+        "validation": 5421,
+        "test": 6530
+      },
+      "rawCounts": {
+        "train": 102097,
+        "validation": 5421,
+        "test": 6530
+      },
+      "countMismatches": {},
+      "usableCounts": {
+        "train": 101890,
+        "validation": 5410,
+        "test": 6522
+      },
+      "dedup": {
+        "normalization": "Unicode NFKC, lower-case, collapsed whitespace",
+        "withinSplitDuplicatesRemoved": 140,
+        "conflictingLabelRecordsRemoved": 70,
+        "crossSplitLeakageRemoved": 16,
+        "crossSplitConflictTexts": 2,
+        "trainValidationOverlapRemoved": 9,
+        "trainTestOverlapRemoved": 7
+      },
+      "preprocessing": {
+        "minWords": 1,
+        "maxWords": 512,
+        "textNormalization": "Unicode NFKC, whitespace collapsed, stripped",
+        "duplicateKey": "lower-cased normalised text",
+        "splitPolicy": "Validation/test rows whose normalised text occurs in train are removed; test rows duplicated in validation are removed; conflicting labels are removed."
+      },
+      "splits": {
+        "train": {
+          "name": "train",
+          "rawCount": 102097,
+          "usableCount": 101890,
+          "droppedMissingText": 0,
+          "droppedInvalidLabel": 0,
+          "droppedTooShort": 0,
+          "droppedTooLong": 0,
+          "droppedDuplicates": 139,
+          "droppedConflictingLabels": 68,
+          "droppedCrossSplitLeakage": 0,
+          "labelDistribution": {
+            "NEGATIVE": 21886,
+            "NEUTRAL": 49030,
+            "POSITIVE": 30974
+          },
+          "sourceDistribution": {
+            "dynasent_r1": 80307,
+            "dynasent_r2": 13049,
+            "sst_local": 8534
+          },
+          "wordCount": {
+            "min": 1,
+            "p50": 12.0,
+            "mean": 13.71,
+            "p95": 29.0,
+            "max": 258,
+            "count": 101890
+          },
+          "charCount": {
+            "min": 3,
+            "p50": 63.0,
+            "mean": 71.65,
+            "p95": 155.0,
+            "max": 1469,
+            "count": 101890
+          },
+          "fingerprint": "efcff4710b13c813"
+        },
+        "validation": {
+          "name": "validation",
+          "rawCount": 5421,
+          "usableCount": 5410,
+          "droppedMissingText": 0,
+          "droppedInvalidLabel": 0,
+          "droppedTooShort": 0,
+          "droppedTooLong": 0,
+          "droppedDuplicates": 1,
+          "droppedConflictingLabels": 1,
+          "droppedCrossSplitLeakage": 9,
+          "labelDistribution": {
+            "NEGATIVE": 1865,
+            "NEUTRAL": 1662,
+            "POSITIVE": 1883
+          },
+          "sourceDistribution": {
+            "dynasent_r1": 3592,
+            "dynasent_r2": 719,
+            "sst_local": 1099
+          },
+          "wordCount": {
+            "min": 1,
+            "p50": 13.0,
+            "mean": 14.94,
+            "p95": 31.0,
+            "max": 80,
+            "count": 5410
+          },
+          "charCount": {
+            "min": 5,
+            "p50": 70.0,
+            "mean": 78.39,
+            "p95": 165.0,
+            "max": 411,
+            "count": 5410
+          },
+          "fingerprint": "a488745fd1402377"
+        },
+        "test": {
+          "name": "test",
+          "rawCount": 6530,
+          "usableCount": 6522,
+          "droppedMissingText": 0,
+          "droppedInvalidLabel": 0,
+          "droppedTooShort": 0,
+          "droppedTooLong": 0,
+          "droppedDuplicates": 0,
+          "droppedConflictingLabels": 1,
+          "droppedCrossSplitLeakage": 7,
+          "labelDistribution": {
+            "NEGATIVE": 2350,
+            "NEUTRAL": 1826,
+            "POSITIVE": 2346
+          },
+          "sourceDistribution": {
+            "dynasent_r1": 3595,
+            "dynasent_r2": 719,
+            "sst_local": 2208
+          },
+          "wordCount": {
+            "min": 1,
+            "p50": 14.0,
+            "mean": 15.66,
+            "p95": 32.0,
+            "max": 115,
+            "count": 6522
+          },
+          "charCount": {
+            "min": 5,
+            "p50": 74.0,
+            "mean": 82.58,
+            "p95": 171.0,
+            "max": 785,
+            "count": 6522
+          },
+          "fingerprint": "537303f04a00ead5"
+        }
+      },
+      "files": {
+        "train": {
+          "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\train.jsonl",
+          "sha256": "ddc7441b314303ea5dcd55d8fa6883e3c80afa1127067a6d9f6bacabe1e4dcc9"
+        },
+        "validation": {
+          "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\validation.jsonl",
+          "sha256": "6eb54a0bbf0d266bcbb8cf41d9d96998461ad339fb9627ea18650535451d463d"
+        },
+        "test": {
+          "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\test.jsonl",
+          "sha256": "1649208bdd14553324c5afc364a554abcc81b3a8b2919a98e0a5dcc17f096dea"
+        }
+      }
+    }
+  },
+  "categoryModel": {
+    "model": "tfidf-logistic-regression",
+    "accuracy": 0.6355,
+    "macroF1": 0.4231,
+    "labels": [
+      "AUTHENTICATION",
+      "BUG_REPORT",
+      "CUSTOMER_SUPPORT",
+      "FEATURE_REQUEST",
+      "OTHER",
+      "PAYMENT",
+      "PERFORMANCE",
+      "PRICING",
+      "SECURITY",
+      "UI_UX"
+    ],
+    "perClass": [
+      {
+        "label": "AUTHENTICATION",
+        "precision": 1.0,
+        "recall": 0.7692,
+        "f1": 0.8696,
+        "support": 13
+      },
+      {
+        "label": "BUG_REPORT",
+        "precision": 0.6923,
+        "recall": 0.7857,
+        "f1": 0.7361,
+        "support": 126
+      },
+      {
+        "label": "CUSTOMER_SUPPORT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      {
+        "label": "FEATURE_REQUEST",
+        "precision": 0.5873,
+        "recall": 0.7957,
+        "f1": 0.6758,
+        "support": 93
+      },
+      {
+        "label": "OTHER",
+        "precision": 0.24,
+        "recall": 0.2727,
+        "f1": 0.2553,
+        "support": 22
+      },
+      {
+        "label": "PAYMENT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      {
+        "label": "PERFORMANCE",
+        "precision": 0.5,
+        "recall": 0.4167,
+        "f1": 0.4545,
+        "support": 12
+      },
+      {
+        "label": "PRICING",
+        "precision": 0.6863,
+        "recall": 0.7609,
+        "f1": 0.7216,
+        "support": 46
+      },
+      {
+        "label": "SECURITY",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      {
+        "label": "UI_UX",
+        "precision": 0.6825,
+        "recall": 0.4175,
+        "f1": 0.5181,
+        "support": 103
+      }
+    ],
+    "confusionMatrix": [
+      [
+        10,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        99,
+        0,
+        12,
+        5,
+        0,
+        2,
+        4,
+        0,
+        4
+      ],
+      [
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        74,
+        3,
+        0,
+        0,
+        3,
+        0,
+        5
+      ],
+      [
+        0,
+        4,
+        0,
+        3,
+        6,
+        0,
+        1,
+        2,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        2,
+        0,
+        0,
+        35,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0,
+        26,
+        7,
+        0,
+        1,
+        5,
+        0,
+        43
+      ]
+    ]
+  },
+  "training": {
+    "mode": "combined",
+    "tuning": {
+      "vectorizer": "char_wb_3_5",
+      "classifier": "balanced_c1",
+      "vectorizerConfig": {
+        "analyzer": "char_wb",
+        "ngram_range": [
+          3,
+          5
+        ],
+        "min_df": 2,
+        "max_features": 150000,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "dtype": "float32"
+      },
+      "classifierConfig": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "validationMacroF1": 0.6183,
+      "validationAccuracy": 0.6183,
+      "tuningSamples": 30000,
+      "validationSamples": 5410,
+      "seconds": 61.27,
+      "trials": [
+        {
+          "vectorizer": "word12",
+          "classifier": "balanced_c0.5",
+          "validationMacroF1": 0.6125,
+          "validationAccuracy": 0.6124,
+          "fitSeconds": 1.83,
+          "features": 46128
+        },
+        {
+          "vectorizer": "word12",
+          "classifier": "balanced_c1",
+          "validationMacroF1": 0.6159,
+          "validationAccuracy": 0.6159,
+          "fitSeconds": 2.47,
+          "features": 46128
+        },
+        {
+          "vectorizer": "word12",
+          "classifier": "balanced_c2",
+          "validationMacroF1": 0.6126,
+          "validationAccuracy": 0.6128,
+          "fitSeconds": 3.3,
+          "features": 46128
+        },
+        {
+          "vectorizer": "word12",
+          "classifier": "unweighted_c1",
+          "validationMacroF1": 0.5605,
+          "validationAccuracy": 0.5704,
+          "fitSeconds": 2.35,
+          "features": 46128
+        },
+        {
+          "vectorizer": "word1",
+          "classifier": "balanced_c0.5",
+          "validationMacroF1": 0.6082,
+          "validationAccuracy": 0.6081,
+          "fitSeconds": 1.15,
+          "features": 10767
+        },
+        {
+          "vectorizer": "word1",
+          "classifier": "balanced_c1",
+          "validationMacroF1": 0.6061,
+          "validationAccuracy": 0.6063,
+          "fitSeconds": 0.99,
+          "features": 10767
+        },
+        {
+          "vectorizer": "word1",
+          "classifier": "balanced_c2",
+          "validationMacroF1": 0.6007,
+          "validationAccuracy": 0.6013,
+          "fitSeconds": 1.39,
+          "features": 10767
+        },
+        {
+          "vectorizer": "word1",
+          "classifier": "unweighted_c1",
+          "validationMacroF1": 0.5554,
+          "validationAccuracy": 0.566,
+          "fitSeconds": 1.33,
+          "features": 10767
+        },
+        {
+          "vectorizer": "word12_min3",
+          "classifier": "balanced_c0.5",
+          "validationMacroF1": 0.6097,
+          "validationAccuracy": 0.6096,
+          "fitSeconds": 0.97,
+          "features": 27020
+        },
+        {
+          "vectorizer": "word12_min3",
+          "classifier": "balanced_c1",
+          "validationMacroF1": 0.6112,
+          "validationAccuracy": 0.6113,
+          "fitSeconds": 1.4,
+          "features": 27020
+        },
+        {
+          "vectorizer": "word12_min3",
+          "classifier": "balanced_c2",
+          "validationMacroF1": 0.6082,
+          "validationAccuracy": 0.6085,
+          "fitSeconds": 3.28,
+          "features": 27020
+        },
+        {
+          "vectorizer": "word12_min3",
+          "classifier": "unweighted_c1",
+          "validationMacroF1": 0.561,
+          "validationAccuracy": 0.5704,
+          "fitSeconds": 2.18,
+          "features": 27020
+        },
+        {
+          "vectorizer": "char_wb_3_5",
+          "classifier": "balanced_c0.5",
+          "validationMacroF1": 0.6122,
+          "validationAccuracy": 0.612,
+          "fitSeconds": 4.39,
+          "features": 71162
+        },
+        {
+          "vectorizer": "char_wb_3_5",
+          "classifier": "balanced_c1",
+          "validationMacroF1": 0.6183,
+          "validationAccuracy": 0.6183,
+          "fitSeconds": 9.6,
+          "features": 71162
+        },
+        {
+          "vectorizer": "char_wb_3_5",
+          "classifier": "balanced_c2",
+          "validationMacroF1": 0.6139,
+          "validationAccuracy": 0.6142,
+          "fitSeconds": 9.21,
+          "features": 71162
+        },
+        {
+          "vectorizer": "char_wb_3_5",
+          "classifier": "unweighted_c1",
+          "validationMacroF1": 0.5777,
+          "validationAccuracy": 0.5848,
+          "fitSeconds": 7.27,
+          "features": 71162
+        }
+      ]
+    },
+    "combinedStats": {
+      "externalRows": 101890,
+      "teacherRows": 738,
+      "teacherDuplicatesDropped": 0,
+      "teacherConflictingLabelsDropped": 1,
+      "combinedRows": 102627
+    },
+    "categorySource": "champion"
+  },
+  "activeVersionAtTraining": "v1",
+  "domainReference": {
+    "version": "v2",
+    "source": "prior_holdout_aligned_version",
+    "holdoutAligned": true
+  },
+  "promotion": {
+    "promoted": true,
+    "reason": "Promoted: external sentiment macro-F1 0.3069 -> 0.6630 (delta +0.3561); FeedbackIQ-domain sentiment macro-F1 0.5427 -> 0.5724 (delta +0.0297) against clean reference v2.",
+    "previousVersion": "v1",
+    "primaryMetric": "externalSentimentMacroF1",
+    "candidateExternalSentimentMacroF1": 0.663,
+    "candidateExternalAccuracy": 0.6647,
+    "candidateCategoryMacroF1": 0.4231,
+    "activeExternalSentimentMacroF1": 0.3069,
+    "externalSentimentMacroF1Delta": 0.3561,
+    "candidateDomainSentimentMacroF1": 0.5724,
+    "activeDomainSentimentMacroF1": 0.5427,
+    "domainSentimentMacroF1Delta": 0.0297,
+    "domainReferenceVersion": "v2",
+    "domainReferenceSource": "prior_holdout_aligned_version",
+    "domainReferenceHoldoutAligned": true,
+    "minimumQualityPassed": true,
+    "domainGuardrailPassed": true,
+    "evaluationDatasetKind": "EXTERNAL_TEST",
+    "humanAdjudicated": false,
+    "externalDataset": {
+      "id": "jbeno/sentiment_merged",
+      "revision": "c99331285986955c4ed0729f3bc80e5b0d00cb06",
+      "license": "MIT",
+      "sourceDatasets": [
+        "SST-3 (Stanford Sentiment Treebank, Apache-2.0)",
+        "DynaSent Round 1 (CC BY 4.0)",
+        "DynaSent Round 2 (CC BY 4.0)"
+      ],
+      "attribution": "\"Sentiment Merged (SST-3, DynaSent R1, R2)\" by Jim Beno, available at https://huggingface.co/datasets/jbeno/sentiment_merged. The merged dataset is released under the MIT licence. Its sources are the Stanford Sentiment Treebank (Apache-2.0) and DynaSent Rounds 1 and 2 (CC BY 4.0).",
+      "citation": "@article{beno-2024-electragpt, title={ELECTRA and GPT-4o: Cost-Effective Partners for Sentiment Analysis}, author={James P. Beno}, journal={arXiv preprint arXiv:2501.00062}, year={2024}, eprint={2501.00062}}",
+      "counts": {
+        "train": 101890,
+        "validation": 5410,
+        "test": 6522,
+        "total": 113822
+      },
+      "manifestPath": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\manifest.json",
+      "manifest": {
+        "schemaVersion": 1,
+        "dataset": {
+          "id": "jbeno/sentiment_merged",
+          "revision": "c99331285986955c4ed0729f3bc80e5b0d00cb06",
+          "license": "MIT",
+          "licenseScope": "The merged dataset card declares MIT. Its upstream sources are SST-3 (Apache-2.0) and DynaSent R1/R2 (CC BY 4.0); retain their attribution when redistributing.",
+          "sourceDatasets": [
+            "SST-3 (Stanford Sentiment Treebank, Apache-2.0)",
+            "DynaSent Round 1 (CC BY 4.0)",
+            "DynaSent Round 2 (CC BY 4.0)"
+          ],
+          "attribution": "\"Sentiment Merged (SST-3, DynaSent R1, R2)\" by Jim Beno, available at https://huggingface.co/datasets/jbeno/sentiment_merged. The merged dataset is released under the MIT licence. Its sources are the Stanford Sentiment Treebank (Apache-2.0) and DynaSent Rounds 1 and 2 (CC BY 4.0).",
+          "citation": "@article{beno-2024-electragpt, title={ELECTRA and GPT-4o: Cost-Effective Partners for Sentiment Analysis}, author={James P. Beno}, journal={arXiv preprint arXiv:2501.00062}, year={2024}, eprint={2501.00062}}",
+          "task": "3-way sentiment classification (negative / neutral / positive)",
+          "labelMapping": {
+            "negative": "NEGATIVE",
+            "neutral": "NEUTRAL",
+            "positive": "POSITIVE",
+            "0": "NEGATIVE",
+            "1": "NEUTRAL",
+            "2": "POSITIVE"
+          },
+          "categoriesUsed": false
+        },
+        "retrievedAt": "2026-12-06T15:53:58.151667+00:00",
+        "expectedCounts": {
+          "train": 102097,
+          "validation": 5421,
+          "test": 6530
+        },
+        "rawCounts": {
+          "train": 102097,
+          "validation": 5421,
+          "test": 6530
+        },
+        "countMismatches": {},
+        "usableCounts": {
+          "train": 101890,
+          "validation": 5410,
+          "test": 6522
+        },
+        "dedup": {
+          "normalization": "Unicode NFKC, lower-case, collapsed whitespace",
+          "withinSplitDuplicatesRemoved": 140,
+          "conflictingLabelRecordsRemoved": 70,
+          "crossSplitLeakageRemoved": 16,
+          "crossSplitConflictTexts": 2,
+          "trainValidationOverlapRemoved": 9,
+          "trainTestOverlapRemoved": 7
+        },
+        "preprocessing": {
+          "minWords": 1,
+          "maxWords": 512,
+          "textNormalization": "Unicode NFKC, whitespace collapsed, stripped",
+          "duplicateKey": "lower-cased normalised text",
+          "splitPolicy": "Validation/test rows whose normalised text occurs in train are removed; test rows duplicated in validation are removed; conflicting labels are removed."
+        },
+        "splits": {
+          "train": {
+            "name": "train",
+            "rawCount": 102097,
+            "usableCount": 101890,
+            "droppedMissingText": 0,
+            "droppedInvalidLabel": 0,
+            "droppedTooShort": 0,
+            "droppedTooLong": 0,
+            "droppedDuplicates": 139,
+            "droppedConflictingLabels": 68,
+            "droppedCrossSplitLeakage": 0,
+            "labelDistribution": {
+              "NEGATIVE": 21886,
+              "NEUTRAL": 49030,
+              "POSITIVE": 30974
+            },
+            "sourceDistribution": {
+              "dynasent_r1": 80307,
+              "dynasent_r2": 13049,
+              "sst_local": 8534
+            },
+            "wordCount": {
+              "min": 1,
+              "p50": 12.0,
+              "mean": 13.71,
+              "p95": 29.0,
+              "max": 258,
+              "count": 101890
+            },
+            "charCount": {
+              "min": 3,
+              "p50": 63.0,
+              "mean": 71.65,
+              "p95": 155.0,
+              "max": 1469,
+              "count": 101890
+            },
+            "fingerprint": "efcff4710b13c813"
+          },
+          "validation": {
+            "name": "validation",
+            "rawCount": 5421,
+            "usableCount": 5410,
+            "droppedMissingText": 0,
+            "droppedInvalidLabel": 0,
+            "droppedTooShort": 0,
+            "droppedTooLong": 0,
+            "droppedDuplicates": 1,
+            "droppedConflictingLabels": 1,
+            "droppedCrossSplitLeakage": 9,
+            "labelDistribution": {
+              "NEGATIVE": 1865,
+              "NEUTRAL": 1662,
+              "POSITIVE": 1883
+            },
+            "sourceDistribution": {
+              "dynasent_r1": 3592,
+              "dynasent_r2": 719,
+              "sst_local": 1099
+            },
+            "wordCount": {
+              "min": 1,
+              "p50": 13.0,
+              "mean": 14.94,
+              "p95": 31.0,
+              "max": 80,
+              "count": 5410
+            },
+            "charCount": {
+              "min": 5,
+              "p50": 70.0,
+              "mean": 78.39,
+              "p95": 165.0,
+              "max": 411,
+              "count": 5410
+            },
+            "fingerprint": "a488745fd1402377"
+          },
+          "test": {
+            "name": "test",
+            "rawCount": 6530,
+            "usableCount": 6522,
+            "droppedMissingText": 0,
+            "droppedInvalidLabel": 0,
+            "droppedTooShort": 0,
+            "droppedTooLong": 0,
+            "droppedDuplicates": 0,
+            "droppedConflictingLabels": 1,
+            "droppedCrossSplitLeakage": 7,
+            "labelDistribution": {
+              "NEGATIVE": 2350,
+              "NEUTRAL": 1826,
+              "POSITIVE": 2346
+            },
+            "sourceDistribution": {
+              "dynasent_r1": 3595,
+              "dynasent_r2": 719,
+              "sst_local": 2208
+            },
+            "wordCount": {
+              "min": 1,
+              "p50": 14.0,
+              "mean": 15.66,
+              "p95": 32.0,
+              "max": 115,
+              "count": 6522
+            },
+            "charCount": {
+              "min": 5,
+              "p50": 74.0,
+              "mean": 82.58,
+              "p95": 171.0,
+              "max": 785,
+              "count": 6522
+            },
+            "fingerprint": "537303f04a00ead5"
+          }
+        },
+        "files": {
+          "train": {
+            "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\train.jsonl",
+            "sha256": "ddc7441b314303ea5dcd55d8fa6883e3c80afa1127067a6d9f6bacabe1e4dcc9"
+          },
+          "validation": {
+            "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\validation.jsonl",
+            "sha256": "6eb54a0bbf0d266bcbb8cf41d9d96998461ad339fb9627ea18650535451d463d"
+          },
+          "test": {
+            "path": "C:\\Users\\amitr\\OneDrive\\Desktop\\FeedbackIQ\\ml-service\\data\\external\\jbeno_sentiment_merged\\test.jsonl",
+            "sha256": "1649208bdd14553324c5afc364a554abcc81b3a8b2919a98e0a5dcc17f096dea"
+          }
+        }
+      }
+    },
+    "selectedMode": "combined",
+    "decision": "PROMOTED",
+    "trigger": "external_manual"
+  },
+  "version": "v4",
+  "trainingDurationMs": 0,
+  "newLabelsSincePrevious": 0
+}

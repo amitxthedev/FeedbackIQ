@@ -1,0 +1,23 @@
+# Production-style profile backed by MySQL.
+# Create the database first with database/01_schema.sql (or let Hibernate update it).
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:feedbackiq}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:feedbackiq}
+    password: ${MYSQL_PASSWORD:feedbackiq}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+  h2:
+    console:
+      enabled: false
+
+app:
+  demo:
+    seed: ${DEMO_SEED:false}

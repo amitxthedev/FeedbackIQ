@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+@keyframes hero-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.hero-shine-text {
+  background-image: linear-gradient(110deg, #ffffff 20%, #9a9a9a 35%, #ffffff 50%, #9a9a9a 65%, #ffffff 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shine 6s linear infinite;
+}
+
+/* Faster, brighter shine used for the "Analysing feedback…" dashboard banner. */
+@keyframes analyzing-shine {
+  0% { background-position: 200% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.analyzing-shine {
+  background-image: linear-gradient(110deg, #6f6f6f 15%, #ffffff 40%, #ffffff 55%, #6f6f6f 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: analyzing-shine 2.2s linear infinite;
+}
+
+/* Small indeterminate sweep that makes it obvious work is still happening. */
+@keyframes analyzing-bar {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(340%); }
+}
+
+.analyzing-bar {
+  animation: analyzing-bar 1.6s ease-in-out infinite;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary::marker {
+  content: '';
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+/* Force native UI (scrollbars, form controls) to render dark. */
+html.dark {
+  color-scheme: dark;
+  background-color: #000000;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 5.5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --sidebar-background: 0 0% 3.5%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 0 0% 83.1%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-white/20 text-white;
+  }
+
+  /* Dark-mode safeguards for existing dashboard utility classes. */
+  .dark .bg-white:not(button):not([role="button"]):not(a) { background-color: #111111 !important; }
+  .dark button.bg-white, .dark [role="button"].bg-white, .dark a.bg-white { background-color: #FFFFFF !important; color: #111111 !important; }
+  .dark .bg-slate-50 { background-color: #0A0A0A !important; }
+  .dark .bg-slate-100 { background-color: #171717 !important; }
+  .dark .bg-slate-200 { background-color: #262626 !important; }
+  .dark .bg-slate-800 { background-color: #171717 !important; }
+  .dark .bg-slate-900 { background-color: #111111 !important; }
+  .dark .bg-slate-950 { background-color: #0A0A0A !important; }
+  .dark .bg-white\/90 { background-color: rgba(0,0,0,0.92) !important; }
+  .dark .border-slate-200 { border-color: #262626 !important; }
+  .dark .border-slate-100 { border-color: #1F1F1F !important; }
+  .dark .border-slate-800 { border-color: #1F1F1F !important; }
+  .dark .border-slate-700 { border-color: #2A2A2A !important; }
+  .dark .ring-slate-200 { --tw-ring-color: #262626 !important; }
+  .dark .ring-slate-100 { --tw-ring-color: #1F1F1F !important; }
+  .dark .ring-slate-800 { --tw-ring-color: #1F1F1F !important; }
+  .dark .ring-slate-700 { --tw-ring-color: #2A2A2A !important; }
+  .dark .text-slate-900 { color: #F5F5F5 !important; }
+  .dark .text-slate-800 { color: #E5E5E5 !important; }
+  .dark .text-slate-700 { color: #D4D4D4 !important; }
+  .dark .text-slate-600 { color: #B3B3B3 !important; }
+  .dark .text-slate-500 { color: #8A8A8A !important; }
+  .dark .text-slate-400 { color: #777777 !important; }
+  .dark .text-slate-300 { color: #CFCFCF !important; }
+  .dark .text-slate-200 { color: #E5E5E5 !important; }
+  .dark .text-slate-100 { color: #F5F5F5 !important; }
+  .dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #262626 !important; }
+  .dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1F1F1F !important; }
+  .dark .divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1F1F1F !important; }
+  /* Explicit white surfaces/buttons should stay white in dark mode */
+  .dark .bg-\[\#FFFFFF\] { background-color: #FFFFFF !important; color: #111111 !important; }
+
+  .dark input, .dark select, .dark textarea {
+    background-color: #0D0D0D;
+    color: #F5F5F5;
+    border-color: #262626;
+  }
+  .dark input::placeholder, .dark textarea::placeholder { color: #777777; }
+  .dark option { background-color: #111111; color: #F5F5F5; }
+  .dark .dark\:bg-slate-950\/40 { background-color: rgba(10,10,10,0.65); }
+  .dark .dark\:bg-slate-800\/60 { background-color: rgba(23,23,23,0.7); }
+  .dark .dark\:hover\:bg-slate-800\/60:hover { background-color: rgba(38,38,38,0.7); }
+  .dark .dark\:hover\:bg-slate-800:hover { background-color: #1A1A1A; }
+  .dark .dark\:bg-\[\#050816\] { background-color: #000000; }
+  .dark .dark\:bg-\[\#080D1A\] { background-color: #080808; }
+  .dark .dark\:bg-\[\#111827\] { background-color: #111111; }
+  .dark .dark\:border-\[\#253247\] { border-color: #262626; }
+}
+
+/* Thin, unobtrusive scrollbars for long lists and panes. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2b2b #000000;
+}
+.dark * {
+  scrollbar-color: #2b2b2b #000000;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track { background: #000000; }
+*::-webkit-scrollbar-corner { background: #000000; }
+*::-webkit-scrollbar-thumb { border-radius: 9999px; background-color: #2b2b2b; }
+.dark *::-webkit-scrollbar-thumb { background-color: #2b2b2b; }
+*::-webkit-scrollbar-thumb:hover { background-color: #3d3d3d; }
+.dark *::-webkit-scrollbar-thumb:hover { background-color: #3d3d3d; }
+
+/* Page-level scrolling keeps working, but no scrollbar chrome is painted
+   (this is what caused the white stripe during scroll on landing + dashboard). */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-y: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Sidebar/content panes: keep scrolling but hide the scrollbar entirely. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Recharts renders its own focusable wrappers; hide the default outline. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}

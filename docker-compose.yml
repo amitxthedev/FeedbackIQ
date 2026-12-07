@@ -1,0 +1,119 @@
+# =============================================================================
+# FeedbackIQ - full stack via Docker Compose
+#
+#   docker compose up --build
+#
+# Services:
+#   mysql       MySQL 8.4 with schema + seed mounted from ./database
+#   ml-service  Python FastAPI scikit-learn baseline   (http://localhost:8000)
+#   backend     Spring Boot API                        (http://localhost:8080)
+#   frontend    React build served by nginx            (http://localhost:5173)
+#
+# Values in this file are development defaults. For real deployments copy
+# .env.example to .env and override every secret.
+# =============================================================================
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: feedbackiq-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-feedbackiq}
+      MYSQL_USER: ${MYSQL_USER:-feedbackiq}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-feedbackiq}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Runs 01_schema.sql, 02_indexes.sql, 03_seed.sql on first initialisation.
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  ml-service:
+    build:
+      context: ./ml-service
+    container_name: feedbackiq-ml
+    restart: unless-stopped
+    environment:
+      FEEDBACKIQ_ML_API_KEY: ${LOCAL_ML_API_KEY:-}
+      FEEDBACKIQ_CFPB_SOURCE: ${FEEDBACKIQ_CFPB_SOURCE:-}
+      FEEDBACKIQ_CFPB_SOURCE_DIR: ${FEEDBACKIQ_CFPB_SOURCE_DIR:-}
+    ports:
+      - "${ML_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: feedbackiq-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SERVER_PORT: 8080
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-feedbackiq}
+      MYSQL_USER: ${MYSQL_USER:-feedbackiq}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-feedbackiq}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-production-secret-at-least-32-chars}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5173}
+      DEMO_SEED: ${DEMO_SEED:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@feedbackiq.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+      DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-demo@feedbackiq.local}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-Demo@12345}
+      AI_PROVIDER: ${AI_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      VERTEX_PROJECT_ID: ${VERTEX_PROJECT_ID:-}
+      VERTEX_LOCATION: ${VERTEX_LOCATION:-us-central1}
+      VERTEX_MODEL: ${VERTEX_MODEL:-gemini-2.0-flash-001}
+      LOCAL_ML_ENABLED: "true"
+      LOCAL_ML_URL: http://ml-service:8000
+      LOCAL_ML_API_KEY: ${LOCAL_ML_API_KEY:-}
+      BIGQUERY_ENABLED: ${BIGQUERY_ENABLED:-false}
+      BIGQUERY_PROJECT_ID: ${BIGQUERY_PROJECT_ID:-}
+      BIGQUERY_DATASET: ${BIGQUERY_DATASET:-feedbackiq_analytics}
+      PUBSUB_ENABLED: ${PUBSUB_ENABLED:-false}
+      PUBSUB_MODE: ${PUBSUB_MODE:-local}
+      PUBSUB_PROJECT_ID: ${PUBSUB_PROJECT_ID:-}
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: feedbackiq-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  mysql-data:
+    driver: local

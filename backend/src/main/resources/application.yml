@@ -1,0 +1,107 @@
+﻿spring:
+  application:
+    name: feedbackiq
+  # Read the repo-root .env automatically, whether the backend is started from
+  # backend/ (typical) or from the repository root. The [.properties] hint tells
+  # Spring to parse the KEY=VALUE file with the Java properties parser. Both
+  # imports are optional so the app still starts without a .env file.
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+  compression:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:feedbackiq-development-secret-key-change-me-in-production-2026}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:5173}
+  demo:
+    seed: ${DEMO_SEED:true}
+    admin-email: ${ADMIN_EMAIL:admin@feedbackiq.local}
+    admin-password: ${ADMIN_PASSWORD:Admin@12345}
+    demo-email: ${DEMO_USER_EMAIL:demo@feedbackiq.local}
+    demo-password: ${DEMO_USER_PASSWORD:Demo@12345}
+  ai:
+    provider: ${AI_PROVIDER:local_ml}
+    batch-size: ${AI_BATCH_SIZE:8}
+    max-batch-size: ${AI_MAX_BATCH_SIZE:20}
+    requests-per-minute: ${AI_REQUESTS_PER_MINUTE:12}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+    vertex:
+      project-id: ${VERTEX_PROJECT_ID:}
+      location: ${VERTEX_LOCATION:us-central1}
+      model: ${VERTEX_MODEL:gemini-2.0-flash-001}
+      credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+    local-ml:
+      enabled: ${LOCAL_ML_ENABLED:true}
+      base-url: ${LOCAL_ML_URL:http://localhost:8000}
+      timeout-ms: ${LOCAL_ML_TIMEOUT_MS:4000}
+      api-key: ${LOCAL_ML_API_KEY:}
+  bigquery:
+    enabled: ${BIGQUERY_ENABLED:false}
+    project-id: ${BIGQUERY_PROJECT_ID:}
+    dataset: ${BIGQUERY_DATASET:feedbackiq_analytics}
+    location: ${BIGQUERY_LOCATION:US}
+    credentials-path: ${BIGQUERY_CREDENTIALS_PATH:}
+    local-export-dir: ${BIGQUERY_LOCAL_EXPORT_DIR:./data/bigquery}
+  pubsub:
+    enabled: ${PUBSUB_ENABLED:false}
+    mode: ${PUBSUB_MODE:local}
+    project-id: ${PUBSUB_PROJECT_ID:}
+    topic: ${PUBSUB_TOPIC:feedback-ingestion}
+    subscription: ${PUBSUB_SUBSCRIPTION:feedback-ingestion-worker}
+    credentials-path: ${PUBSUB_CREDENTIALS_PATH:}
+
+logging:
+  level:
+    root: INFO
+    com.feedbackiq: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+

@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# FeedbackIQ - git ignore
+# ---------------------------------------------------------------------------
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# Local H2 database and generated exports
+backend/data/
+data/
+*.mv.db
+*.trace.db
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / ML service
+ml-service/__pycache__/
+ml-service/**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+ml-service/models/*.joblib
+ml-service/models/*.pkl
+# Keep the trained metrics and README, ignore bulky binary artifacts.
+!ml-service/models/metrics.json
+!ml-service/models/README.md
+
+# Logs and local runtime state
+logs/
+.run/
+*.log
+
+# Local datasets / artifacts / backups (not for GitHub)
+datasets/
+artifacts/
+backups/
+audit-reports/
+
+# AI tool / local scratch folders
+.agents/
+.claude/
+.playwright-cli/
+tmp_designtaste/
+tmp/
+*.tmp
+.tmp_*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# Test / coverage
+coverage/
+.coverage
+htmlcov/
+frontend/coverage/

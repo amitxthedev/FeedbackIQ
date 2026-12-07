@@ -1,0 +1,314 @@
+{
+  "available": true,
+  "model": "tfidf-logistic-regression",
+  "dataset": "real-labelled-feedback",
+  "datasetType": "REAL",
+  "realDataUsed": true,
+  "sufficientData": true,
+  "dataSource": "mysql.feedback",
+  "labelSource": "LLM teacher analyses (GEMINI/VERTEX_AI) persisted in feedback.sentiment / feedback.category; local-model predictions are excluded",
+  "exampleCount": 1424,
+  "labelCounts": {
+    "sentiment": {
+      "NEGATIVE": 874,
+      "NEUTRAL": 242,
+      "POSITIVE": 308
+    },
+    "category": {
+      "AUTHENTICATION": 43,
+      "BUG_REPORT": 410,
+      "CUSTOMER_SUPPORT": 15,
+      "FEATURE_REQUEST": 317,
+      "OTHER": 81,
+      "PAYMENT": 13,
+      "PERFORMANCE": 49,
+      "PRICING": 152,
+      "SECURITY": 16,
+      "UI_UX": 328
+    }
+  },
+  "trainedAt": "2026-12-06T11:54:11.718004+00:00",
+  "trainSize": 996,
+  "testSize": 428,
+  "accuracy": 0.715,
+  "macroPrecision": 0.5796,
+  "macroRecall": 0.5645,
+  "macroF1": 0.5582,
+  "confusionMatrix": [
+    [
+      235,
+      11,
+      17
+    ],
+    [
+      45,
+      10,
+      18
+    ],
+    [
+      21,
+      10,
+      61
+    ]
+  ],
+  "labels": [
+    "NEGATIVE",
+    "NEUTRAL",
+    "POSITIVE"
+  ],
+  "perClass": [
+    {
+      "label": "NEGATIVE",
+      "precision": 0.7807,
+      "recall": 0.8935,
+      "f1": 0.8333,
+      "support": 263
+    },
+    {
+      "label": "NEUTRAL",
+      "precision": 0.3226,
+      "recall": 0.137,
+      "f1": 0.1923,
+      "support": 73
+    },
+    {
+      "label": "POSITIVE",
+      "precision": 0.6354,
+      "recall": 0.663,
+      "f1": 0.6489,
+      "support": 92
+    }
+  ],
+  "categoryModel": {
+    "model": "tfidf-logistic-regression",
+    "accuracy": 0.6355,
+    "macroF1": 0.4231,
+    "labels": [
+      "AUTHENTICATION",
+      "BUG_REPORT",
+      "CUSTOMER_SUPPORT",
+      "FEATURE_REQUEST",
+      "OTHER",
+      "PAYMENT",
+      "PERFORMANCE",
+      "PRICING",
+      "SECURITY",
+      "UI_UX"
+    ],
+    "perClass": [
+      {
+        "label": "AUTHENTICATION",
+        "precision": 1.0,
+        "recall": 0.7692,
+        "f1": 0.8696,
+        "support": 13
+      },
+      {
+        "label": "BUG_REPORT",
+        "precision": 0.6923,
+        "recall": 0.7857,
+        "f1": 0.7361,
+        "support": 126
+      },
+      {
+        "label": "CUSTOMER_SUPPORT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      {
+        "label": "FEATURE_REQUEST",
+        "precision": 0.5873,
+        "recall": 0.7957,
+        "f1": 0.6758,
+        "support": 93
+      },
+      {
+        "label": "OTHER",
+        "precision": 0.24,
+        "recall": 0.2727,
+        "f1": 0.2553,
+        "support": 22
+      },
+      {
+        "label": "PAYMENT",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      {
+        "label": "PERFORMANCE",
+        "precision": 0.5,
+        "recall": 0.4167,
+        "f1": 0.4545,
+        "support": 12
+      },
+      {
+        "label": "PRICING",
+        "precision": 0.6863,
+        "recall": 0.7609,
+        "f1": 0.7216,
+        "support": 46
+      },
+      {
+        "label": "SECURITY",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 5
+      },
+      {
+        "label": "UI_UX",
+        "precision": 0.6825,
+        "recall": 0.4175,
+        "f1": 0.5181,
+        "support": 103
+      }
+    ],
+    "confusionMatrix": [
+      [
+        10,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        99,
+        0,
+        12,
+        5,
+        0,
+        2,
+        4,
+        0,
+        4
+      ],
+      [
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        74,
+        3,
+        0,
+        0,
+        3,
+        0,
+        5
+      ],
+      [
+        0,
+        4,
+        0,
+        3,
+        6,
+        0,
+        1,
+        2,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        2,
+        0,
+        0,
+        35,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0,
+        26,
+        7,
+        0,
+        1,
+        5,
+        0,
+        43
+      ]
+    ]
+  },
+  "warnings": [],
+  "notes": [
+    "Metrics are computed on a held-out 30% test split with a fixed random seed (42).",
+    "Training data is genuine labelled feedback text read from the MySQL source of truth.",
+    "Only LLM teacher labels (GEMINI/VERTEX_AI) are used; local-model predictions are excluded.",
+    "These metrics describe performance on the real held-out split only.",
+    "The sentiment model predicts POSITIVE, NEUTRAL or NEGATIVE from TF-IDF word 1-2 gram features.",
+    "A second TF-IDF + Logistic Regression model predicts the feedback category for display only."
+  ],
+  "version": "v1",
+  "promotion": {
+    "promoted": true,
+    "decision": "PROMOTED",
+    "reason": "Bootstrapped from model artifacts that predate the version registry.",
+    "trigger": "bootstrap"
+  },
+  "evaluationDataset": {
+    "kind": "LEGACY_RANDOM_SPLIT",
+    "humanAdjudicated": false,
+    "promoted": false
+  }
+}
