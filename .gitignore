@@ -40,7 +40,9 @@ ml-service/**/__pycache__/
 .venv/
 venv/
 ml-service/models/*.joblib
+ml-service/models/**/*.joblib
 ml-service/models/*.pkl
+ml-service/models/**/*.pkl
 # Keep the trained metrics and README, ignore bulky binary artifacts.
 !ml-service/models/metrics.json
 !ml-service/models/README.md
@@ -80,3 +82,7 @@ coverage/
 .coverage
 htmlcov/
 frontend/coverage/
+
+# Local tool artifacts
+.github/modernize/
+
