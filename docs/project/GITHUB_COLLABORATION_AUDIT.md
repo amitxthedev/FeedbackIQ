@@ -79,26 +79,26 @@
 
 Prepared in `docs/project/GITHUB_COLLABORATION_TASKS.md` with assigned placeholders, acceptance criteria, relevant files, verification steps, and status.
 
-### Nikhil Kumar (@nikhilkumar-09) ? Frontend (proposed)
+### Gulshan Kumar (@gulshankumar-dev) ? Frontend Developer (proposed)
 - UI smoke/responsive validation
 - Component consistency/accessibility review
-- Frontend workflow documentation
+- Frontend tests/checklist documentation
 
-### Aryan Kumar Singh (@aryan-dev1) ? Backend (proposed)
-- API smoke test documentation (auth/products)
-- Authentication/RBAC validation
-- Database/import workflow validation
+### Nikhil Kumar (@nikhilkumar-09) ? Database & Testing (proposed)
+- Database schema/setup validation
+- API/authentication/RBAC testing
+- Integration/import regression testing
 
-### Gulshan Kumar (@gulshankumar-dev) ? ML & Documentation (proposed)
+### Aryan Kumar Singh (@aryan-dev1) ? ML Service & Documentation (proposed)
 - ML service smoke test and endpoint validation
-- ML evaluation artifact review
-- Architecture/academic documentation maintenance
+- ML evaluation/preprocessing review
+- Technical/academic documentation updates
 
 ## 5. Suggested Responsibilities for Each Member
 - **Amit Rajwar (@amitxthedev):** Full-Stack Development & Integration (independently developed the initial end-to-end implementation).
-- **Nikhil Kumar (@nikhilkumar-09):** Frontend (assigned area; proposed future tasks only).
-- **Aryan Kumar Singh (@aryan-dev1):** Backend (assigned area; proposed future tasks only).
-- **Gulshan Kumar (@gulshankumar-dev):** Machine Learning & Documentation (assigned area; proposed future tasks only).
+- **Gulshan Kumar (@gulshankumar-dev):** Frontend Developer (assigned area; proposed future tasks only).
+- **Nikhil Kumar (@nikhilkumar-09):** Database & Testing (assigned area; proposed future tasks only).
+- **Aryan Kumar Singh (@aryan-dev1):** ML Service & Documentation (assigned area; proposed future tasks only).
 
 (Assignments are suggested for future work; no historical contribution is claimed.)
 
@@ -187,7 +187,7 @@ Avoid:
 - Existing docs were reviewed at a high level; they contain substantial project material (API/architecture/DB/testing/SRS/deployment).
 - Added collaboration/testing/ML docs and updated README for academic team/publication readiness.
 - Did **not** duplicate existing technical docs; new docs reference/extend them.
-- Remaining doc work (proposed): Member 3/4 to verify older docs against current code and fix any drift.
+- Remaining doc work (proposed): assigned members to verify older docs against current code and fix any drift.
 
 ### Security findings (publication)
 - `.env` exists locally with real secrets (Gemini/JWT/MySQL values) but is ignored and untracked. **Do not publish.**

@@ -1,51 +1,50 @@
 # Team and Responsibilities
 
-## Team
+## Project Team
 
-| No. | Name | GitHub Username | Assigned Area |
+| No. | Name | Role | GitHub |
 |---|---|---|---|
-| 1 | Amit Rajwar | [@amitxthedev](https://github.com/amitxthedev) | Full-Stack Development & Integration |
-| 2 | Nikhil Kumar | [@nikhilkumar-09](https://github.com/nikhilkumar-09) | Frontend |
-| 3 | Aryan Kumar Singh | [@aryan-dev1](https://github.com/aryan-dev1) | Backend |
-| 4 | Gulshan Kumar | [@gulshankumar-dev](https://github.com/gulshankumar-dev) | Machine Learning & Documentation |
+| 1 | Amit Rajwar | Full-Stack Developer | [@amitxthedev](https://github.com/amitxthedev) |
+| 2 | Gulshan Kumar | Frontend Developer | [@gulshankumar-dev](https://github.com/gulshankumar-dev) |
+| 3 | Nikhil Kumar | Database & Testing | [@nikhilkumar-09](https://github.com/nikhilkumar-09) |
+| 4 | Aryan Kumar Singh | ML Service & Documentation | [@aryan-dev1](https://github.com/aryan-dev1) |
 
-**Project mentor:** Abhijit Tiwary
+**Project Mentor:** Abhijit Tiwary
 
-## Implementation Ownership
+## Assigned Responsibilities (Planned / Not Completed)
 
-The initial end-to-end software implementation of FeedbackIQ, including the frontend, backend, database, machine learning service, AI integrations, analytics and technical documentation, was independently developed by Amit Rajwar.
+### Amit Rajwar (@amitxthedev) ? Full-Stack Developer
+- System integration and architecture coordination
+- Implementation maintenance and code reviews
+- Main branch maintenance and release checks
 
-The other team members are assigned their respective project areas. Their actual contributions, testing activities, improvements and documentation work will be recorded as they are completed.
+### Gulshan Kumar (@gulshankumar-dev) ? Frontend Developer
+- Frontend improvements
+- Responsive testing
+- Accessibility improvements
+- Frontend tests
+
+### Nikhil Kumar (@nikhilkumar-09) ? Database & Testing
+- Database schema/data validation
+- API and integration testing
+- Authentication and authorization validation
+- Test case documentation and bug reporting
+
+### Aryan Kumar Singh (@aryan-dev1) ? ML Service & Documentation
+- ML evaluation and validation
+- Dataset preprocessing review
+- ML service tests
+- Technical and academic documentation
 
 ## Transparency Statement
-- The current codebase and repository history were primarily created by Amit Rajwar.
-- Other team members are not credited with fabricated past contributions.
-- Future contributions should be visible through GitHub issues, commits, and pull requests.
-
-## Suggested Contribution Areas (Not Completed)
-
-These are suggested areas for genuine future contributions.
-
-### Member 2 (Suggested): API & QA
-- Execute API tests against local/Docker setup.
-- Validate authentication/authorization behavior (ADMIN vs Product Manager).
-- File reproducible bug reports using the issue template.
-- Document actual API test results.
-
-### Member 3 (Suggested): Documentation & Architecture
-- Prepare architecture diagrams based on the actual code.
-- Document database relationships and ERD notes.
-- Improve installation/developer setup docs.
-- Document actual system workflows (import -> analysis -> dashboard).
-
-### Member 4 (Suggested): ML Validation & Documentation
-- Validate ML service endpoints and evaluation outputs.
-- Document dataset preprocessing/training flow from `ml-service/`.
-- Review classification results and limitations using actual runs.
-- Prepare reproducible ML testing documentation.
+- These are assigned team responsibilities for the academic project.
+- Completed work must be recorded only after it is actually done and merged.
+- Contributions should be made from each member's own GitHub account via issues and pull requests.
+- Do not fabricate commits, test results, or contribution history.
 
 ## How Responsibilities Should Be Tracked
 - Create/assign GitHub issues for each task.
 - Use a dedicated branch per task.
 - Open a PR with verification notes.
 - Update task status in `docs/project/GITHUB_COLLABORATION_TASKS.md` only after work is actually completed.
+- See `docs/project/IMPLEMENTATION_OWNERSHIP.md` for ownership/attribution rules.

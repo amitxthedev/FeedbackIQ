@@ -2,6 +2,8 @@
 
 These tasks are prepared for genuine collaboration going forward. They are **not completed work** and must not be represented as past contributions.
 
+See also: `docs/project/GITHUB_ISSUES_PLAN.md` (ready-to-copy GitHub issue drafts) and `docs/project/IMPLEMENTATION_OWNERSHIP.md`.
+
 ## Status Legend
 - `Not Started`
 - `In Progress`
@@ -10,128 +12,95 @@ These tasks are prepared for genuine collaboration going forward. They are **not
 
 ---
 
-## Member 2 ? Nikhil Kumar (@nikhilkumar-09) ? Frontend (proposed tasks)
+## Gulshan Kumar (@gulshankumar-dev) ? Frontend Developer (assigned tasks)
 
-### TASK-FE-01: UI smoke test and responsive validation
-- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
+### TASK-FE-01: Responsive UI validation
+- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
 - **Status:** Not Started
-- **Description:** Validate key pages (landing, login/register, dashboard, feedback, Ask AI, admin/ML views as permitted) on desktop/tablet/mobile widths.
-- **Relevant files:** `frontend/src/pages/*`, `frontend/src/components/layout.jsx`, `frontend/src/pages/LandingPage.jsx`, `docs/testing/TEST_CASES.md`
-- **Acceptance criteria:**
-  - Actual viewport results documented (pass/fail/blocked) with screenshots.
-  - UI bugs filed with reproduction steps.
-- **Verification steps:**
-  1. Run frontend + backend locally.
-  2. Test common breakpoints and navigation flows.
-  3. Record evidence in test cases/issues.
+- **Description:** Test landing, login, register, dashboard, feedback, and Ask AI pages across desktop/tablet/mobile sizes.
+- **Relevant files:** `frontend/src/pages/*`, `frontend/src/components/layout.jsx`, `frontend/src/index.css`
+- **Acceptance criteria:** Real pass/fail notes with screenshots; bugs filed with reproduction steps.
+- **Verification steps:** Run frontend locally, test breakpoints, record results in issue/PR.
 
-### TASK-FE-02: Component consistency and accessibility review
-- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
+### TASK-FE-02: Accessibility and UI consistency improvements
+- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
 - **Status:** Not Started
-- **Description:** Review shared UI components for consistency (buttons, inputs, tables, loading/empty/error states, focus visibility).
-- **Relevant files:** `frontend/src/components/ui/*`, `frontend/src/index.css`, `frontend/src/pages/*`
-- **Acceptance criteria:**
-  - Findings documented with file references and screenshots.
-  - No fabricated fixes/results.
-- **Verification steps:**
-  1. Inspect shared components and key pages.
-  2. Check keyboard/focus/disabled/loading states.
-  3. Open issues or a PR with concrete evidence.
+- **Description:** Review focus states, labels, keyboard flow, buttons/forms/tables, loading/empty states.
+- **Relevant files:** `frontend/src/components/ui/*`, `frontend/src/pages/*`
+- **Acceptance criteria:** Findings documented with file references; fixes (if any) verified.
+- **Verification steps:** Manual keyboard/visual checks; attach before/after screenshots for fixes.
 
-### TASK-FE-03: Frontend workflow documentation
-- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
+### TASK-FE-03: Frontend tests / QA checklist
+- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
 - **Status:** Not Started
-- **Description:** Document actual frontend run/build/lint workflow and common UI routes for contributors.
-- **Relevant files:** `frontend/package.json`, `README.md`, `docs/project/DEVELOPMENT_WORKFLOW.md`
-- **Acceptance criteria:**
-  - Commands verified by execution and documented.
-  - Any mismatch in docs corrected.
-- **Verification steps:**
-  1. Run `npm install`, `npm run dev`, `npm run lint`, `npm run build`.
-  2. Record actual outcomes.
+- **Description:** Run frontend checks and document results; add small UI tests only if practical and agreed.
+- **Relevant files:** `frontend/package.json`, `docs/testing/TEST_CASES.md`
+- **Acceptance criteria:** Actual commands/results recorded; no fabricated pass claims.
+- **Verification steps:** `npm run lint`, `npm run build`, manual smoke test.
 
 ---
 
-## Member 3 ? Aryan Kumar Singh (@aryan-dev1) ? Backend (proposed tasks)
+## Nikhil Kumar (@nikhilkumar-09) ? Database & Testing (assigned tasks)
 
-### TASK-BE-01: API smoke test documentation (Auth + Products)
-- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
+### TASK-DBT-01: Database schema and setup validation
+- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
 - **Status:** Not Started
-- **Description:** Run and document smoke tests for auth and product APIs using Swagger/Postman/curl against local setup.
-- **Relevant files:** `docs/API_DOCUMENTATION.md`, `backend/src/main/java/com/feedbackiq/web/AuthController.java`, `backend/src/main/java/com/feedbackiq/web/ProductController.java`, `docs/testing/TEST_CASES.md`
-- **Acceptance criteria:**
-  - Test cases updated with actual results.
-  - Requests/responses captured with secrets redacted.
-- **Verification steps:**
-  1. Start backend.
-  2. Test register/login/me/profile/password and product endpoints.
-  3. Record evidence.
+- **Description:** Validate MySQL schema/index/seed scripts and local setup instructions against actual project behavior.
+- **Relevant files:** `database/01_schema.sql`, `database/02_indexes.sql`, `database/03_seed.sql`, `README.md`
+- **Acceptance criteria:** Setup steps verified and documented; mismatches reported/fixed.
+- **Verification steps:** Run DB setup (Docker or local MySQL), confirm tables/seed load.
 
-### TASK-BE-02: Authentication and RBAC validation
-- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
+### TASK-DBT-02: API and authentication/authorization testing
+- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
 - **Status:** Not Started
-- **Description:** Validate Admin vs Product Manager access for protected endpoints/routes.
-- **Relevant files:** `backend/src/main/java/com/feedbackiq/config/SecurityConfig.java`, `frontend/src/App.jsx`, `frontend/src/components/layout.jsx`
-- **Acceptance criteria:**
-  - Actual 401/403/200 behavior documented for both roles.
-  - UI route/sidebar restrictions verified.
-- **Verification steps:**
-  1. Login as admin and product manager.
-  2. Call admin/ML/system endpoints with both tokens.
-  3. Record results.
+- **Description:** Test auth, RBAC, and key API flows (products/feedback/import/analytics).
+- **Relevant files:** `docs/API_DOCUMENTATION.md`, `backend/src/main/java/com/feedbackiq/config/SecurityConfig.java`, `docs/testing/TEST_CASES.md`
+- **Acceptance criteria:** Actual 200/401/403/validation results documented; secrets redacted.
+- **Verification steps:** Use Swagger/Postman/curl with Admin and Product Manager accounts.
 
-### TASK-BE-03: Database/import workflow validation
-- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
+### TASK-DBT-03: Integration bug reporting and regression checks
+- **Assigned to:** Nikhil Kumar (@nikhilkumar-09)
 - **Status:** Not Started
-- **Description:** Validate CSV import and persistence flow against DB; document any reproducible issues.
-- **Relevant files:** `sample-data/*.csv`, `database/01_schema.sql`, `backend/src/main/java/com/feedbackiq/web/IngestionController.java`, `backend/src/main/java/com/feedbackiq/service/IngestionService.java`
-- **Acceptance criteria:**
-  - One documented import run with actual outcome.
-  - Bugs logged with repro steps.
-- **Verification steps:**
-  1. Start MySQL/dev profile backend.
-  2. Import sample CSV.
-  3. Verify records/status in API/UI.
+- **Description:** Run end-to-end import/analyze/dashboard flow and report reproducible issues.
+- **Relevant files:** `sample-data/*`, `docs/testing/BUG_REPORT_TEMPLATE.md`
+- **Acceptance criteria:** Evidence-backed bug reports or test notes.
+- **Verification steps:** Import sample CSV, run analysis, verify dashboard/feedback/assistant behavior.
 
 ---
 
-## Member 4 ? Gulshan Kumar (@gulshankumar-dev) ? ML & Documentation (proposed tasks)
+## Aryan Kumar Singh (@aryan-dev1) ? ML Service & Documentation (assigned tasks)
 
-### TASK-MLD-01: ML service smoke test and endpoint validation
-- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
+### TASK-ML-01: ML service setup and smoke validation
+- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
 - **Status:** Not Started
-- **Description:** Run ML service and validate health/prediction endpoints with sample inputs.
-- **Relevant files:** `ml-service/app/main.py`, `ml-service/requirements.txt`, `docs/ml/ML_ARCHITECTURE.md`, `docs/testing/TEST_CASES.md`
-- **Acceptance criteria:**
-  - Actual requests/responses recorded.
-  - Setup/run commands documented.
-- **Verification steps:**
-  1. Start ML service.
-  2. Call `/health` and prediction endpoint.
-  3. Save evidence.
+- **Description:** Validate ML service local setup and health/prediction endpoints.
+- **Relevant files:** `ml-service/requirements.txt`, `ml-service/app/main.py`, `docs/ml/ML_ARCHITECTURE.md`
+- **Acceptance criteria:** Actual commands and responses recorded.
+- **Verification steps:** Start ML service, call `/health` and prediction endpoint.
 
-### TASK-MLD-02: ML evaluation artifact review
-- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
+### TASK-ML-02: ML evaluation and dataset preprocessing review
+- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
 - **Status:** Not Started
-- **Description:** Review existing metrics artifacts and document what they represent (and what is unknown).
-- **Relevant files:** `ml-service/models/metrics.json`, `ml-service/models/versions/*/metrics.json`, `docs/ml/MODEL_EVALUATION.md`
-- **Acceptance criteria:**
-  - Clear distinction between existing artifacts and newly executed runs.
-  - No fabricated performance claims.
-- **Verification steps:**
-  1. Inspect metrics JSON files.
-  2. Document observed fields/values and provenance gaps.
-  3. Open PR with notes.
+- **Description:** Review dataset/preprocessing/training/evaluation flow and document limitations.
+- **Relevant files:** `ml-service/app/*`, `ml-service/models/metrics.json`, `ml-service/tests/*`, `docs/ml/MODEL_EVALUATION.md`
+- **Acceptance criteria:** No fabricated metrics; clearly separates existing artifacts from new runs.
+- **Verification steps:** Inspect code/metrics, run `pytest` if environment is ready, record output.
 
-### TASK-MLD-03: Architecture/academic documentation maintenance
-- **Assigned to:** Gulshan Kumar (@gulshankumar-dev)
+### TASK-ML-03: Technical/academic documentation updates
+- **Assigned to:** Aryan Kumar Singh (@aryan-dev1)
 - **Status:** Not Started
-- **Description:** Review and maintain architecture/academic docs for consistency with actual implementation.
-- **Relevant files:** `docs/SYSTEM_ARCHITECTURE.md`, `docs/project/SYSTEM_ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, `docs/SRS.md`, `README.md`
-- **Acceptance criteria:**
-  - Inconsistencies identified and corrected with code references.
-  - No duplicate docs created unnecessarily.
-- **Verification steps:**
-  1. Compare docs against code/config.
-  2. Update existing docs.
-  3. Record changes in PR.
+- **Description:** Improve ML/architecture/setup documentation for accuracy and clarity.
+- **Relevant files:** `README.md`, `docs/API_DOCUMENTATION.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/ml/*`
+- **Acceptance criteria:** Docs match actual implementation; no duplicate docs created unnecessarily.
+- **Verification steps:** Cross-check docs against code/config and running services.
+
+---
+
+## Amit Rajwar (@amitxthedev) ? Full-Stack Developer (assigned tasks)
+
+### TASK-LEAD-01: Integration review and main-branch maintenance
+- **Assigned to:** Amit Rajwar (@amitxthedev)
+- **Status:** Not Started
+- **Description:** Review PRs, check for regressions/security issues, and maintain stable main branch.
+- **Acceptance criteria:** PR reviews include verification notes; no secrets or broken builds merged.
+- **Verification steps:** Review diffs, run relevant checks, merge only verified PRs.

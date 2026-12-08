@@ -11,20 +11,20 @@ FeedbackIQ is a web-based customer feedback intelligence platform developed as a
 - **Team size:** 4 Members
 - **Project mentor:** Abhijit Tiwary
 
-## Team Members
+## Project Team
 
-| No. | Name | GitHub Username | Assigned Area |
+| No. | Name | Role | GitHub |
 |---|---|---|---|
-| 1 | Amit Rajwar | [@amitxthedev](https://github.com/amitxthedev) | Full-Stack Development & Integration |
-| 2 | Nikhil Kumar | [@nikhilkumar-09](https://github.com/nikhilkumar-09) | Frontend |
-| 3 | Aryan Kumar Singh | [@aryan-dev1](https://github.com/aryan-dev1) | Backend |
-| 4 | Gulshan Kumar | [@gulshankumar-dev](https://github.com/gulshankumar-dev) | Machine Learning & Documentation |
+| 1 | Amit Rajwar | Full-Stack Developer | [@amitxthedev](https://github.com/amitxthedev) |
+| 2 | Gulshan Kumar | Frontend Developer | [@gulshankumar-dev](https://github.com/gulshankumar-dev) |
+| 3 | Nikhil Kumar | Database & Testing | [@nikhilkumar-09](https://github.com/nikhilkumar-09) |
+| 4 | Aryan Kumar Singh | ML Service & Documentation | [@aryan-dev1](https://github.com/aryan-dev1) |
 
-## Implementation Ownership
+**Project Mentor:** Abhijit Tiwary
 
-The initial end-to-end software implementation of FeedbackIQ, including the frontend, backend, database, machine learning service, AI integrations, analytics and technical documentation, was independently developed by Amit Rajwar.
+These are the assigned team responsibilities for this collaborative B.Tech CSE final-year project. Actual completed contributions are tracked through GitHub issues and pull requests.
 
-The other team members are assigned their respective project areas. Their actual contributions, testing activities, improvements and documentation work will be recorded as they are completed.
+See [docs/project/TEAM_AND_RESPONSIBILITIES.md](docs/project/TEAM_AND_RESPONSIBILITIES.md) and [docs/project/IMPLEMENTATION_OWNERSHIP.md](docs/project/IMPLEMENTATION_OWNERSHIP.md) for responsibility and attribution details.
 
 ## Problem Statement
 
