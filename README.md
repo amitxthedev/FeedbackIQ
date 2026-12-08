@@ -1,6 +1,23 @@
-# FeedbackIQ
+<p align="center">
+  <img src="docs/screenshots/branding/Brandlogo.svg" alt="FeedbackIQ logo" width="96" />
+</p>
 
-FeedbackIQ is a web-based customer feedback intelligence platform developed as a B.Tech CSE final-year group project. The project collects product feedback, analyzes sentiment and themes, groups related issues and feature requests, and presents insights through a role-based dashboard.
+<h1 align="center">FeedbackIQ</h1>
+
+<p align="center"><strong>AI-Powered Customer Feedback Intelligence</strong></p>
+
+<p align="center">
+  FeedbackIQ helps teams collect product feedback, analyze sentiment and themes, track issues and feature requests, and make better product decisions through a role-based dashboard.
+</p>
+
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-1B1F23?style=flat-square&logo=springboot&logoColor=6DB33F" />
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-0F172A?style=flat-square&logo=mysql&logoColor=4479A1" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0B1F1A?style=flat-square&logo=fastapi&logoColor=009688" />
+  <img alt="Gemini" src="https://img.shields.io/badge/Google_Gemini-111111?style=flat-square&logo=googlegemini&logoColor=8E75FF" />
+</p>
+
 
 ## Academic Project
 
@@ -51,6 +68,56 @@ Product teams receive feedback from many channels (reviews, forms, support messa
 - **Issue & feature tracking:** Grouped issues and feature requests with priority/status-oriented views.
 - **ML evaluation (admin):** Model metrics, versions, and training/evaluation endpoints exposed by ML service and backend admin pages.
 - **Real-time updates:** SSE endpoint for event streaming (`/api/events/stream`).
+
+
+## Application Screenshots
+
+### Landing & Authentication
+![FeedbackIQ Landing Page](docs/screenshots/landing-page.png)
+*Landing page presenting the product value proposition and platform overview.*
+
+![FeedbackIQ Login](docs/screenshots/login-page.png)
+*Secure login screen for role-based access.*
+
+### Dashboard & Analytics
+![FeedbackIQ Dashboard](docs/screenshots/dashboard.png)
+*Main dashboard with feedback volume, sentiment mix, trends, and product insights.*
+
+![Trend Analytics](docs/screenshots/trend-analytics.png)
+*Trend analytics view for tracking feedback patterns over time.*
+
+### Feedback Intelligence
+![Feedback Management](docs/screenshots/feedback-management.png)
+*Feedback explorer for reviewing, filtering, and inspecting incoming feedback.*
+
+![Feedback Details](docs/screenshots/feedback-details.png)
+*Detailed feedback view with analysis context.*
+
+![Feature Requests](docs/screenshots/feature-requests.png)
+*Grouped feature requests extracted from customer feedback.*
+
+![Issue Tracking](docs/screenshots/issue-tracking.png)
+*Issue tracking view for recurring product problems.*
+
+### AI Assistant
+![AI Assistant](docs/screenshots/ai-assistant.png)
+*Ask AI assistant providing grounded answers based on stored analytics data.*
+
+### Machine Learning
+![ML Evaluation](docs/screenshots/ml-evaluation.png)
+*ML evaluation and model status view (admin access).*
+
+### Administration
+![Admin Panel](docs/screenshots/admin-panel.png)
+*Admin panel for user/role and system management.*
+
+### Responsive Experience
+<p>
+  <img src="docs/screenshots/mobile-dashboard.png" alt="Mobile Dashboard" width="280" />
+  <img src="docs/screenshots/mobile-feedback.png" alt="Mobile Feedback" width="280" />
+</p>
+
+*Responsive mobile views of the dashboard and feedback screens.*
 
 ## System Architecture
 
@@ -236,14 +303,6 @@ pytest
 ```
 
 See [docs/TESTING_DOCUMENTATION.md](docs/TESTING_DOCUMENTATION.md) and [docs/testing/TESTING_STRATEGY.md](docs/testing/TESTING_STRATEGY.md) for the test plan and test-case template. Do not record test results as passed unless they were executed in your environment.
-
-## Screenshots
-
-Add screenshots/GIFs here (dashboard, feedback explorer, Ask AI, analytics, admin/ML pages).
-
-- `docs/screenshots/dashboard.png` (placeholder)
-- `docs/screenshots/feedback-explorer.png` (placeholder)
-- `docs/screenshots/ask-ai.png` (placeholder)
 
 ## Contribution Guidelines
 
